@@ -11,9 +11,9 @@
  * when a name does not match anything in the library.
  */
 
-export const PRODUCT_NAME = "Bethanny";
+export const PRODUCT_NAME = "Bethanny MCP Server";
 export const TAGLINE = "Every skill, one call away.";
-export const VERSION = "1.1.1";
+export const VERSION = "1.2.0";
 
 /** Server instructions. Key behaviors first — the first 512
  *  characters carry the core rules. */

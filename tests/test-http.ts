@@ -90,7 +90,7 @@ try {
   const rawBody = (await rawInit.json()) as { result?: { serverInfo?: { name?: string } } };
   check(
     "initialize with Accept: application/json only succeeds (ChatGPT setup)",
-    rawInit.ok && rawBody.result?.serverInfo?.name === "Bethanny",
+    rawInit.ok && rawBody.result?.serverInfo?.name === "Bethanny MCP Server",
   );
 } finally {
   proc.kill();

@@ -1,1 +1,97 @@
-{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json","author":{"name":"Glenride","url":"https://glenride.com"},"description":"Bethanny serves a library of reusable expert playbooks (skills) to any MCP client: search by keyword, fetch a skill's full instructions, list the library, and read bundled reference files.","extensions":{"com.openai":{"interface":{"brandColor":"#16233d","capabilities":["Search the skills library by keyword","Retrieve a skill's full instructions","List every skill in the library","Read reference files bundled with a skill"],"composerIcon":"./assets/icons/bethanny-icon-512.png","defaultPrompt":"Find me a skill for writing landing page copy","developerName":"Glenride","displayName":"Bethanny","logo":"./assets/logo/bethanny-logo-1024.png","longDescription":"Bethanny is a skills-library MCP server. She serves a directory of reusable playbooks — each a SKILL.md covering marketing, copywriting, SEO, engineering, design, and operations — to any MCP client. Users can search the library by keyword, retrieve one skill's complete instructions exactly as written, survey the whole library, and read reference files bundled with a skill. Bethanny reads the library live, so new skills are served without a restart. She is strictly read-only: she returns skills as written and never creates, edits, or deletes them.","privacyPolicyURL":"https://bethanny.glenride.com/privacy","shortDescription":"Skills Library MCP Server","supportURL":"https://bethanny.glenride.com","termsOfServiceURL":"https://bethanny.glenride.com/terms","websiteURL":"https://bethanny.glenride.com"},"publication":{"release_notes":"Version 1.1.0: Bethanny serves the full skills library over stdio and streamable HTTP. Four read-only tools (search_skills, get_skill, list_skills, read_skill_file) plus skill:// resources for every skill. Live directory reads — new skills appear without a restart. Tool metadata documents every parameter and return field; a name that matches nothing returns close matches instead of a guess."},"review":{"commerce":false,"commerce_description":"This plugin does not sell products or process payments.","test_cases":{"negative":[{"description":"Write request is refused; Bethanny is read-only and says so.","prompt":"Create a new skill for podcast editing and save it."},{"description":"Unrelated question does not activate Bethanny.","prompt":"What is the weather in Cincinnati today?"},{"description":"Misspelled skill name returns close matches, never an invented skill.","prompt":"Show me the copywritng skill."}],"positive":[{"description":"Keyword search returns ranked skills with snippets.","expected_behavior":"Searches the library and returns the copywriting skill first with its description and a matching excerpt, then offers to fetch the full instructions.","prompt":"Find me a skill for writing landing page copy","tools_triggered":"search_skills"},{"description":"Named skill returns its full instructions verbatim.","expected_behavior":"Returns the blitz-seo skill's complete instruction text exactly as written, with its bundled-file list.","prompt":"What does the blitz-seo skill say?","tools_triggered":"get_skill"},{"description":"Library survey lists every skill with short descriptions.","expected_behavior":"Returns the full library count and every skill's name with a short description.","prompt":"What skills do you have?","tools_triggered":"list_skills"},{"description":"Bundled reference file is read on request.","expected_behavior":"Fetches the named skill, then reads the referenced bundled file and returns its contents.","prompt":"Read the checklist file bundled with the copywriting skill","tools_triggered":"get_skill, read_skill_file"}]}}}},"homepage":"https://bethanny.glenride.com","keywords":["skills","playbooks","mcp","agent skills","skill library","copywriting","seo","marketing","engineering","operations"],"license":"All rights reserved","name":"bethanny","version":"1.1.1"}
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Glenride",
+    "url": "https://glenride.com"
+  },
+  "description": "Bethanny serves a library of reusable expert playbooks (skills) to any MCP client: search by keyword, fetch a skill's full instructions, list the library, and read bundled reference files.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#16233d",
+        "capabilities": [
+          "Search the skills library by keyword",
+          "Retrieve a skill's full instructions",
+          "List every skill in the library",
+          "Read reference files bundled with a skill"
+        ],
+        "composerIcon": "./assets/icons/bethanny-icon-512.png",
+        "defaultPrompt": "Find me a skill for writing landing page copy",
+        "developerName": "Glenride",
+        "displayName": "Bethanny MCP Server",
+        "logo": "./assets/logo/bethanny-logo-1024.png",
+        "longDescription": "Bethanny is a skills-library MCP server. She serves a directory of reusable playbooks \u2014 each a SKILL.md covering marketing, copywriting, SEO, engineering, design, and operations \u2014 to any MCP client. Users can search the library by keyword, retrieve one skill's complete instructions exactly as written, survey the whole library, and read reference files bundled with a skill. Bethanny reads the library live, so new skills are served without a restart. She is strictly read-only: she returns skills as written and never creates, edits, or deletes them.",
+        "privacyPolicyURL": "https://bethanny.glenride.com/privacy",
+        "shortDescription": "Skills Library",
+        "supportURL": "https://bethanny.glenride.com",
+        "termsOfServiceURL": "https://bethanny.glenride.com/terms",
+        "websiteURL": "https://bethanny.glenride.com"
+      },
+      "publication": {
+        "release_notes": "Version 1.1.0: Bethanny serves the full skills library over stdio and streamable HTTP. Four read-only tools (search_skills, get_skill, list_skills, read_skill_file) plus skill:// resources for every skill. Live directory reads \u2014 new skills appear without a restart. Tool metadata documents every parameter and return field; a name that matches nothing returns close matches instead of a guess."
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments.",
+        "test_cases": {
+          "negative": [
+            {
+              "description": "Write request is refused; Bethanny is read-only and says so.",
+              "prompt": "Create a new skill for podcast editing and save it."
+            },
+            {
+              "description": "Unrelated question does not activate Bethanny.",
+              "prompt": "What is the weather in Cincinnati today?"
+            },
+            {
+              "description": "Misspelled skill name returns close matches, never an invented skill.",
+              "prompt": "Show me the copywritng skill."
+            }
+          ],
+          "positive": [
+            {
+              "description": "Keyword search returns ranked skills with snippets.",
+              "expected_behavior": "Searches the library and returns the copywriting skill first with its description and a matching excerpt, then offers to fetch the full instructions.",
+              "prompt": "Find me a skill for writing landing page copy",
+              "tools_triggered": "search_skills"
+            },
+            {
+              "description": "Named skill returns its full instructions verbatim.",
+              "expected_behavior": "Returns the blitz-seo skill's complete instruction text exactly as written, with its bundled-file list.",
+              "prompt": "What does the blitz-seo skill say?",
+              "tools_triggered": "get_skill"
+            },
+            {
+              "description": "Library survey lists every skill with short descriptions.",
+              "expected_behavior": "Returns the full library count and every skill's name with a short description.",
+              "prompt": "What skills do you have?",
+              "tools_triggered": "list_skills"
+            },
+            {
+              "description": "Bundled reference file is read on request.",
+              "expected_behavior": "Fetches the named skill, then reads the referenced bundled file and returns its contents.",
+              "prompt": "Read the checklist file bundled with the copywriting skill",
+              "tools_triggered": "get_skill, read_skill_file"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "homepage": "https://bethanny.glenride.com",
+  "keywords": [
+    "skills",
+    "playbooks",
+    "mcp",
+    "agent skills",
+    "skill library",
+    "copywriting",
+    "seo",
+    "marketing",
+    "engineering",
+    "operations"
+  ],
+  "license": "All rights reserved",
+  "name": "bethanny-mcp-server",
+  "version": "1.2.0"
+}
