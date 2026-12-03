@@ -69,6 +69,29 @@ try {
   check("search_skills over HTTP finds cold-email", data.results[0]?.name === "cold-email");
 
   await client.close();
+
+  // Regression: ChatGPT's connector setup sends Accept: application/json
+  // only. The SDK transport 406s that; the server must normalize it and
+  // answer with plain JSON.
+  const rawInit = await fetch(`${base}/mcp`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "json-only-test", version: "1.0" },
+      },
+    }),
+  });
+  const rawBody = (await rawInit.json()) as { result?: { serverInfo?: { name?: string } } };
+  check(
+    "initialize with Accept: application/json only succeeds (ChatGPT setup)",
+    rawInit.ok && rawBody.result?.serverInfo?.name === "Bethanny",
+  );
 } finally {
   proc.kill();
 }

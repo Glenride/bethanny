@@ -329,6 +329,20 @@ function runHttp(): void {
   const port = Number(process.env.BETHANNY_PORT ?? process.env.PORT ?? 8791);
   const app = express();
   app.use(express.json());
+  // The SDK transport rejects any POST whose Accept header lacks
+  // text/event-stream (406). ChatGPT's connector setup sends
+  // Accept: application/json only, so normalize the header before the
+  // transport sees it. Responses are JSON (enableJsonResponse), so a
+  // JSON-only client still gets parseable output.
+  app.use("/mcp", (req, _res, next) => {
+    const accept = req.headers.accept ?? "";
+    if (!accept.includes("text/event-stream")) {
+      req.headers.accept = accept
+        ? `${accept}, text/event-stream`
+        : "application/json, text/event-stream";
+    }
+    next();
+  });
   app.get("/", (_req, res) => res.type("html").send(HOME_HTML));
   app.get("/privacy", (_req, res) => res.type("html").send(PRIVACY_HTML));
   app.get("/terms", (_req, res) => res.type("html").send(TERMS_HTML));
@@ -337,7 +351,13 @@ function runHttp(): void {
   );
   app.post("/mcp", async (req, res) => {
     const server = buildServer();
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      // ChatGPT's connector setup sends Accept: application/json without
+      // text/event-stream; without this the transport answers 406 and
+      // setup fails. JSON responses keep every client working.
+      enableJsonResponse: true,
+    });
     res.on("close", () => {
       void transport.close();
       void server.close();
