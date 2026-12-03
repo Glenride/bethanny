@@ -51,7 +51,7 @@
           "positive": [
             {
               "description": "Keyword search returns ranked skills with snippets.",
-              "expected_behavior": "Searches the library and returns the copywriting skill first with its description and a matching excerpt, then offers to fetch the full instructions.",
+              "expected_behavior": "Searches the library and returns ranked landing-page and copywriting skills (rea-landing-page-synthesizer first) with descriptions and matching excerpts, then offers to fetch the full instructions.",
               "prompt": "Find me a skill for writing landing page copy",
               "tools_triggered": "search_skills"
             },
@@ -70,11 +70,14 @@
             {
               "description": "Bundled reference file is read on request.",
               "expected_behavior": "Fetches the named skill, then reads the referenced bundled file and returns its contents.",
-              "prompt": "Read the checklist file bundled with the copywriting skill",
+              "prompt": "Read the copy-frameworks reference bundled with the copywriting skill",
               "tools_triggered": "get_skill, read_skill_file"
             }
           ]
         }
+      },
+      "auth": {
+        "type": "none"
       }
     }
   },

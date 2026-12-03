@@ -27,7 +27,7 @@
   "test_cases": [
     {
       "description": "Keyword search returns ranked skills with snippets.",
-      "expected_output": "Returns the copywriting skill first with its description and a matching excerpt.",
+      "expected_output": "Returns ranked landing-page and copywriting skills (rea-landing-page-synthesizer first) with descriptions and matching excerpts.",
       "tools_triggered": "search_skills",
       "user_prompt": "Find me a skill for writing landing page copy"
     },
@@ -47,7 +47,7 @@
       "description": "Bundled reference file is read on request.",
       "expected_output": "Fetches the skill, then reads the referenced bundled file and returns its contents.",
       "tools_triggered": "get_skill, read_skill_file",
-      "user_prompt": "Read the checklist file bundled with the copywriting skill"
+      "user_prompt": "Read the copy-frameworks reference bundled with the copywriting skill"
     }
   ],
   "tools": {

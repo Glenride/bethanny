@@ -343,6 +343,16 @@ function runHttp(): void {
     }
     next();
   });
+  // OpenAI plugin-directory domain verification. The portal issues a
+  // challenge token during submission and fetches it as plain text from
+  // this exact path to prove control of the MCP hostname. Public by
+  // design. Set OPENAI_APPS_CHALLENGE_TOKEN (or replace the literal
+  // below) with the portal-issued token, then redeploy.
+  const OPENAI_APPS_CHALLENGE_TOKEN =
+    process.env.OPENAI_APPS_CHALLENGE_TOKEN ?? "TOKEN_PENDING_PORTAL_ISSUE";
+  app.get("/.well-known/openai-apps-challenge", (_req, res) =>
+    res.type("text/plain").send(OPENAI_APPS_CHALLENGE_TOKEN),
+  );
   app.get("/", (_req, res) => res.type("html").send(HOME_HTML));
   app.get("/privacy", (_req, res) => res.type("html").send(PRIVACY_HTML));
   app.get("/terms", (_req, res) => res.type("html").send(TERMS_HTML));

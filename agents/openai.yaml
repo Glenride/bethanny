@@ -1,0 +1,16 @@
+# Bethanny — skill → MCP server dependency.
+#
+# The Bethanny skill requires the Bethanny MCP server. The URL below is
+# the production/submission endpoint (bethanny.glenride.com) — Docker
+# container `bethanny` on the iMac, host port 8798 → container 8791,
+# Cloudflare Tunnel imac-homelab. /health returns
+# {ok:true,app:"bethanny",version:"1.2.1",skills:148}; the four tools
+# answer against the skills library mounted read-only at /skills.
+# Development uses stdio or a local HTTP port instead.
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "bethanny"
+      description: "Search and retrieve reusable expert playbooks (skills) from Glenride's skills library"
+      transport: "streamable_http"
+      url: "https://bethanny.glenride.com/mcp"

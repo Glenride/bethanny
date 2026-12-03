@@ -1,0 +1,29 @@
+version: 3
+name: custom
+displayName: Custom MCP Servers
+registry:
+  bethanny:
+    description: "Bethanny — Glenride's skills library as an MCP server. Search reusable expert playbooks by keyword, fetch a skill's full instructions exactly as written, list the whole library, and read bundled reference files. Read-only; reads the library live so new skills appear without a restart."
+    title: Bethanny
+    type: remote
+    dateAdded: "2026-12-03T00:00:00Z"
+    ref: ""
+    source: ""
+    remote:
+      transport_type: streamable-http
+      url: https://bethanny.glenride.com/mcp
+    tools:
+      - name: search_skills
+      - name: get_skill
+      - name: list_skills
+      - name: read_skill_file
+    prompts: 0
+    resources: {}
+    metadata:
+      category: productivity
+      tags:
+        - bethanny
+        - skills
+        - playbooks
+        - remote
+      owner: glenride
