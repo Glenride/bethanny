@@ -1,4 +1,4 @@
-# Bethanny MCP Server
+# Bethanny
 
 D'Vaughn's skills library as an MCP server. Every skill in the
 custom-skills directory (one folder per skill, each holding a

@@ -18,11 +18,11 @@
         "composerIcon": "./assets/icons/bethanny-icon-512.png",
         "defaultPrompt": "Find me a skill for writing landing page copy",
         "developerName": "Glenride",
-        "displayName": "Bethanny MCP Server",
+        "displayName": "Bethanny",
         "logo": "./assets/logo/bethanny-logo-1024.png",
         "longDescription": "Bethanny is a skills-library MCP server. She serves a directory of reusable playbooks \u2014 each a SKILL.md covering marketing, copywriting, SEO, engineering, design, and operations \u2014 to any MCP client. Users can search the library by keyword, retrieve one skill's complete instructions exactly as written, survey the whole library, and read reference files bundled with a skill. Bethanny reads the library live, so new skills are served without a restart. She is strictly read-only: she returns skills as written and never creates, edits, or deletes them.",
         "privacyPolicyURL": "https://bethanny.glenride.com/privacy",
-        "shortDescription": "Skills Library",
+        "shortDescription": "Skills Library MCP Server",
         "supportURL": "https://bethanny.glenride.com",
         "termsOfServiceURL": "https://bethanny.glenride.com/terms",
         "websiteURL": "https://bethanny.glenride.com"
@@ -92,6 +92,6 @@
     "operations"
   ],
   "license": "All rights reserved",
-  "name": "bethanny-mcp-server",
-  "version": "1.2.0"
+  "name": "bethanny",
+  "version": "1.2.1"
 }

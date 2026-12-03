@@ -1,6 +1,6 @@
 # Privacy — Bethanny
 
-**Last updated:** 2026-12-03. **Version:** 1.2.0.
+**Last updated:** 2026-12-03. **Version:** 1.2.1.
 
 Bethanny is a read-only skills-library MCP server. She has no
 accounts, no sign-in, and no auth. She serves a local directory of
