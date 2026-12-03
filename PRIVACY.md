@@ -1,0 +1,35 @@
+# Privacy — Bethanny
+
+**Last updated:** 2026-12-03. **Version:** 1.1.0.
+
+Bethanny is a read-only skills-library MCP server. She has no
+accounts, no sign-in, and no auth. She serves a local directory of
+skill playbooks (SKILL.md files) to MCP clients.
+
+## What the service receives
+
+- **Tool arguments only.** When a client calls a tool, Bethanny
+  receives the arguments that call needs: a search query, a skill
+  name, or a file path inside a skill directory. Nothing else about
+  the conversation is sent — no conversation history, no name, no
+  contact details, no location, no device information.
+- **Nothing else.** The server never asks for, receives, or stores
+  any personal information. There is no way to create an account,
+  and there is no payment flow.
+
+## What the service logs
+
+- **Server console (HTTP mode).** Startup and error lines are written
+  to the server console for availability monitoring. Tool arguments
+  are not written to any log file, and no query log is kept.
+- **Error log.** Server errors are logged for availability monitoring
+  only. They contain no conversation text.
+
+## What the service never does
+
+- Bethanny never writes to the skills library. No tool creates,
+  edits, or deletes a skill or any other file.
+- Bethanny never reads outside the skills directory. Bundled-file
+  reads are confined to the named skill's own directory.
+- Bethanny never sells or shares anything. There is nothing to sell:
+  no personal data is collected.
