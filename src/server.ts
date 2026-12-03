@@ -271,10 +271,67 @@ async function runStdio(): Promise<void> {
   );
 }
 
+const PAGE = (title: string, body: string) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} — Bethanny</title>
+<style>body{font-family:system-ui,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1.25rem;line-height:1.6;color:#16233d;background:#fdfcf9}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}a{color:#16233d}code{background:#eee7d6;padding:.1rem .35rem;border-radius:.3rem}</style>
+</head><body>${body}</body></html>`;
+
+const PRIVACY_HTML = PAGE(
+  "Privacy",
+  `<h1>Privacy — Bethanny</h1>
+<p><strong>Last updated:</strong> 2026-12-03. <strong>Version:</strong> ${VERSION}.</p>
+<p>Bethanny is a read-only skills-library MCP server. She has no accounts, no sign-in, and no auth. She serves a local directory of skill playbooks (SKILL.md files) to MCP clients.</p>
+<h2>What the service receives</h2>
+<ul>
+<li><strong>Tool arguments only.</strong> When a client calls a tool, Bethanny receives the arguments that call needs: a search query, a skill name, or a file path inside a skill directory. Nothing else about the conversation is sent — no conversation history, no name, no contact details, no location, no device information.</li>
+<li><strong>Nothing else.</strong> The server never asks for, receives, or stores any personal information. There is no way to create an account, and there is no payment flow.</li>
+</ul>
+<h2>What the service logs</h2>
+<ul>
+<li><strong>Server console (HTTP mode).</strong> Startup and error lines are written to the server console for availability monitoring. Tool arguments are not written to any log file, and no query log is kept.</li>
+<li><strong>Error log.</strong> Server errors are logged for availability monitoring only. They contain no conversation text.</li>
+</ul>
+<h2>What the service never does</h2>
+<ul>
+<li>Bethanny never writes to the skills library. No tool creates, edits, or deletes a skill or any other file.</li>
+<li>Bethanny never reads outside the skills directory. Bundled-file reads are confined to the named skill's own directory.</li>
+<li>Bethanny never sells or shares anything. There is nothing to sell: no personal data is collected.</li>
+</ul>
+<p><a href="/">Bethanny</a> · <a href="/terms">Terms</a></p>`,
+);
+
+const TERMS_HTML = PAGE(
+  "Terms",
+  `<h1>Terms — Bethanny</h1>
+<p><strong>Last updated:</strong> 2026-12-03. <strong>Version:</strong> ${VERSION}.</p>
+<p>Bethanny is a free, read-only MCP server operated by Glenride. She serves a library of skill playbooks (SKILL.md files) to MCP clients at <code>https://bethanny.glenride.com/mcp</code>.</p>
+<ul>
+<li><strong>Read-only.</strong> No tool creates, edits, or deletes a skill or any other file.</li>
+<li><strong>Provided as-is.</strong> The library is served without warranty of any kind. Skill contents are guidance, not professional advice; you are responsible for how you use them.</li>
+<li><strong>Availability.</strong> The service may change or go offline without notice.</li>
+<li><strong>Ownership.</strong> The skills library is Glenride's work product. Serving a skill does not transfer ownership of it.</li>
+</ul>
+<p>Questions: <a href="https://glenride.com">glenride.com</a>.</p>
+<p><a href="/">Bethanny</a> · <a href="/privacy">Privacy</a></p>`,
+);
+
+const HOME_HTML = PAGE(
+  "Skills Library MCP Server",
+  `<h1>Bethanny</h1>
+<p><strong>Skills Library MCP Server</strong> by <a href="https://glenride.com">Glenride</a>.</p>
+<p>Bethanny serves a library of reusable expert playbooks (skills) to any MCP client: search by keyword, fetch a skill's full instructions, list the library, and read bundled reference files. She is strictly read-only — she returns skills as written and never creates, edits, or deletes them.</p>
+<p>MCP endpoint: <code>https://bethanny.glenride.com/mcp</code> (streamable HTTP, no auth).</p>
+<p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`,
+);
+
 function runHttp(): void {
   const port = Number(process.env.BETHANNY_PORT ?? process.env.PORT ?? 8791);
   const app = express();
   app.use(express.json());
+  app.get("/", (_req, res) => res.type("html").send(HOME_HTML));
+  app.get("/privacy", (_req, res) => res.type("html").send(PRIVACY_HTML));
+  app.get("/terms", (_req, res) => res.type("html").send(TERMS_HTML));
   app.get("/health", (_req, res) =>
     res.json({ ok: true, app: "bethanny", version: VERSION, skills: loadSkills().length }),
   );
