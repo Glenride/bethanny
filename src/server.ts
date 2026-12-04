@@ -359,6 +359,63 @@ function runHttp(): void {
   app.get("/health", (_req, res) =>
     res.json({ ok: true, app: "bethanny", version: VERSION, skills: loadSkills().length }),
   );
+  // Public read API over the catalog — the website's live skills
+  // browser reads from here. Read-only, no auth, no writes; the same
+  // loader the MCP tools use, so the API can never drift from the
+  // library on disk.
+  app.use("/api", (_req, res, next) => {
+    res.set("Access-Control-Allow-Origin", "*");
+    res.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.set("Cache-Control", "public, max-age=60");
+    next();
+  });
+  app.options("/api/*", (_req, res) => res.status(204).end());
+  const apiSummary = (s: ReturnType<typeof loadSkills>[number]) => ({
+    name: s.name,
+    dir: s.dirName,
+    description: s.description,
+    category: s.category ?? null,
+    version: s.version ?? null,
+  });
+  app.get("/api/skills", (req, res) => {
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    const category =
+      typeof req.query.category === "string" ? req.query.category.trim().toLowerCase() : "";
+    if (q) {
+      const limit = Math.min(25, Math.max(1, Number(req.query.limit) || 25));
+      const hits = searchSkills(q, limit);
+      const byDir = new Map(loadSkills().map((s) => [s.dirName, s]));
+      const skills = hits
+        .map((hit) => {
+          const s = byDir.get(hit.dirName);
+          return s ? { ...apiSummary(s), score: hit.score, snippet: hit.snippet } : null;
+        })
+        .filter((s) => s !== null)
+        .filter((s) => !category || (s.category ?? "").toLowerCase() === category);
+      return res.json({ count: skills.length, query: q, skills });
+    }
+    let skills = loadSkills().map(apiSummary);
+    if (category) {
+      skills = skills.filter((s) => (s.category ?? "").toLowerCase() === category);
+    }
+    const limit = Number(req.query.limit);
+    if (Number.isFinite(limit) && limit > 0) skills = skills.slice(0, limit);
+    return res.json({ count: skills.length, skills });
+  });
+  app.get("/api/skills/:name", (req, res) => {
+    const skill = findSkill(req.params.name);
+    if (!skill) {
+      return res
+        .status(404)
+        .json({ found: false, suggestions: suggestSkills(req.params.name) });
+    }
+    return res.json({
+      found: true,
+      ...apiSummary(skill),
+      body: skill.body,
+      files: skill.files,
+    });
+  });
   app.post("/mcp", async (req, res) => {
     const server = buildServer();
     const transport = new StreamableHTTPServerTransport({

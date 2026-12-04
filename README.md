@@ -23,6 +23,19 @@ Skills are also exposed as resources: `skill://<name>` returns the
 skill's instructions as markdown, and listing resources enumerates
 the whole library.
 
+## Public read API (HTTP mode)
+
+Alongside MCP, the HTTP transport serves a small read-only REST API
+over the same catalog — this is what the website's live skills
+browser reads. No auth, CORS-open, `Cache-Control: public, max-age=60`.
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/skills` | Every skill: `name`, `dir`, `description`, `category`, `version`. `?category=` filters; `?limit=` caps. |
+| `GET /api/skills?q=<query>` | Ranked keyword search (same engine as `search_skills`), with `score` and `snippet`. |
+| `GET /api/skills/:name` | One skill's detail including full `body` and bundled `files`. A miss is a 404 with `suggestions`. |
+| `GET /health` | `{ok, app, version, skills}` — live library count. |
+
 ## Run
 
 ```sh

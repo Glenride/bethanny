@@ -26,6 +26,8 @@ export interface Skill {
   description: string;
   /** Frontmatter `metadata.version` when present. */
   version?: string;
+  /** Frontmatter `category:` (or `metadata.category`) when present. */
+  category?: string;
   /** Markdown body after the frontmatter block. */
   body: string;
   /** Absolute path of the skill directory. */
@@ -131,6 +133,7 @@ export function loadSkills(dir: string = skillsDir()): Skill[] {
       dirName: entry.name,
       description: meta["description"] ?? "",
       version: meta["metadata.version"] || meta["version"] || undefined,
+      category: meta["category"] || meta["metadata.category"] || undefined,
       body,
       dir: skillDir,
       files: listFiles(skillDir).filter((f) => f !== "SKILL.md"),
