@@ -35,6 +35,7 @@ browser reads. No auth, CORS-open, `Cache-Control: public, max-age=60`.
 | `GET /api/skills?q=<query>` | Ranked keyword search (same engine as `search_skills`), with `score` and `snippet`. |
 | `GET /api/skills/:name` | One skill's detail including full `body` and bundled `files`. A miss is a 404 with `suggestions`. |
 | `GET /health` | `{ok, app, version, skills}` — live library count. |
+| `POST /api/subscribe` | Website email signup: `{email}` → `{ok, already}`. Stores just the address (deduped) in `BETHANNY_DATA_DIR/subscribers.jsonl` for new-skill updates. No confirmation email is sent. Invalid shape → 400; honeypot `company` field silently ignored. |
 
 ## Run
 

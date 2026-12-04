@@ -19,6 +19,8 @@
  * Read-only by design. Bethanny never writes to the library.
  */
 
+import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import express from "express";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -280,12 +282,12 @@ const PAGE = (title: string, body: string) => `<!doctype html>
 const PRIVACY_HTML = PAGE(
   "Privacy",
   `<h1>Privacy — Bethanny</h1>
-<p><strong>Last updated:</strong> 2026-12-03. <strong>Version:</strong> ${VERSION}.</p>
+<p><strong>Last updated:</strong> 2026-12-04. <strong>Version:</strong> ${VERSION}.</p>
 <p>Bethanny is a read-only skills-library MCP server. She has no accounts, no sign-in, and no auth. She serves a local directory of skill playbooks (SKILL.md files) to MCP clients.</p>
 <h2>What the service receives</h2>
 <ul>
 <li><strong>Tool arguments only.</strong> When a client calls a tool, Bethanny receives the arguments that call needs: a search query, a skill name, or a file path inside a skill directory. Nothing else about the conversation is sent — no conversation history, no name, no contact details, no location, no device information.</li>
-<li><strong>Nothing else.</strong> The server never asks for, receives, or stores any personal information. There is no way to create an account, and there is no payment flow.</li>
+<li><strong>One exception: the website email form.</strong> The form at beth.glenride.com lets a visitor leave an email address to hear about new skills. If you submit it, Bethanny stores just that address — nothing else — so Glenride can send those updates. No confirmation email is sent automatically, the address is never sold or shared, and there is still no account and no payment flow.</li>
 </ul>
 <h2>What the service logs</h2>
 <ul>
@@ -365,7 +367,8 @@ function runHttp(): void {
   // library on disk.
   app.use("/api", (_req, res, next) => {
     res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
     res.set("Cache-Control", "public, max-age=60");
     next();
   });
@@ -415,6 +418,75 @@ function runHttp(): void {
       body: skill.body,
       files: skill.files,
     });
+  });
+  // Website email signup — the one write on this server, and it never
+  // touches the library. Stores just the address (one JSON line per
+  // subscriber) in BETHANNY_DATA_DIR so Glenride can send a note when
+  // new skills land. No confirmation email is sent, nothing is shared.
+  // Synchronous fs in the handler serializes read-check-append, so two
+  // concurrent posts cannot interleave.
+  const SUBSCRIBERS_FILE = join(
+    process.env.BETHANNY_DATA_DIR ?? join(process.cwd(), "data"),
+    "subscribers.jsonl",
+  );
+  const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const subscribeHits = new Map<string, number[]>();
+  const SUBSCRIBE_LIMIT = 10; // posts per IP per window
+  const SUBSCRIBE_WINDOW_MS = 10 * 60 * 1000;
+  const storedEmails = (): Set<string> => {
+    try {
+      return new Set(
+        readFileSync(SUBSCRIBERS_FILE, "utf8")
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => {
+            try {
+              return String(JSON.parse(line).email ?? "").toLowerCase();
+            } catch {
+              return "";
+            }
+          })
+          .filter(Boolean),
+      );
+    } catch {
+      return new Set();
+    }
+  };
+  app.post("/api/subscribe", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const body = (req.body ?? {}) as { email?: unknown; company?: unknown };
+    // Honeypot: the form's hidden "company" field is empty for humans.
+    // A filled one means a bot — answer ok and store nothing.
+    if (typeof body.company === "string" && body.company.trim() !== "") {
+      return res.json({ ok: true, already: false });
+    }
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (email.length < 3 || email.length > 254 || !EMAIL_SHAPE.test(email)) {
+      return res.status(400).json({ ok: false, error: "invalid_email" });
+    }
+    const ip =
+      String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.ip || "unknown";
+    const now = Date.now();
+    const hits = (subscribeHits.get(ip) ?? []).filter((t) => now - t < SUBSCRIBE_WINDOW_MS);
+    if (hits.length >= SUBSCRIBE_LIMIT) {
+      return res.status(429).json({ ok: false, error: "rate_limited" });
+    }
+    hits.push(now);
+    subscribeHits.set(ip, hits);
+    try {
+      if (storedEmails().has(email)) {
+        return res.json({ ok: true, already: true });
+      }
+      mkdirSync(join(SUBSCRIBERS_FILE, ".."), { recursive: true });
+      appendFileSync(
+        SUBSCRIBERS_FILE,
+        JSON.stringify({ email, at: new Date().toISOString() }) + "\n",
+        "utf8",
+      );
+      return res.json({ ok: true, already: false });
+    } catch {
+      return res.status(500).json({ ok: false, error: "storage_error" });
+    }
   });
   app.post("/mcp", async (req, res) => {
     const server = buildServer();

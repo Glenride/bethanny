@@ -8,6 +8,8 @@
  */
 import assert from "node:assert";
 import { spawn, type ChildProcess } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -17,8 +19,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 8799;
 const base = `http://localhost:${PORT}`;
 
+const dataDir = mkdtempSync(join(tmpdir(), "bethanny-test-"));
 const proc: ChildProcess = spawn("node", [join(root, "dist", "server.js")], {
-  env: { ...process.env, BETHANNY_TRANSPORT: "http", BETHANNY_PORT: String(PORT) },
+  env: {
+    ...process.env,
+    BETHANNY_TRANSPORT: "http",
+    BETHANNY_PORT: String(PORT),
+    BETHANNY_DATA_DIR: dataDir,
+  },
   stdio: ["ignore", "pipe", "pipe"],
 });
 
@@ -91,6 +99,43 @@ try {
   check(
     "initialize with Accept: application/json only succeeds (ChatGPT setup)",
     rawInit.ok && rawBody.result?.serverInfo?.name === "Bethanny",
+  );
+
+  // Website email signup (POST /api/subscribe).
+  const subscribe = (body: unknown) =>
+    fetch(`${base}/api/subscribe`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  const sub1 = (await (await subscribe({ email: "Test@Example.com" })).json()) as {
+    ok: boolean;
+    already: boolean;
+  };
+  check("subscribe stores a new email", sub1.ok === true && sub1.already === false);
+  const sub2 = (await (await subscribe({ email: "test@example.com" })).json()) as {
+    ok: boolean;
+    already: boolean;
+  };
+  check("subscribe dedupes (case-insensitive)", sub2.ok === true && sub2.already === true);
+  const subBad = await subscribe({ email: "not-an-email" });
+  check("subscribe rejects an invalid email with 400", subBad.status === 400);
+  const subBot = (await (
+    await subscribe({ email: "bot@example.com", company: "Spam LLC" })
+  ).json()) as { ok: boolean };
+  const subBotReal = (await (await subscribe({ email: "bot@example.com" })).json()) as {
+    ok: boolean;
+    already: boolean;
+  };
+  check(
+    "honeypot answers ok but stores nothing",
+    subBot.ok === true && subBotReal.ok === true && subBotReal.already === false,
+  );
+  const preflight = await fetch(`${base}/api/subscribe`, { method: "OPTIONS" });
+  check(
+    "CORS preflight allows POST",
+    preflight.status === 204 &&
+      (preflight.headers.get("access-control-allow-methods") ?? "").includes("POST"),
   );
 } finally {
   proc.kill();
