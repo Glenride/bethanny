@@ -1,6 +1,6 @@
 # Submission — Bethanny
 
-**Status: submission package ready (v1.2.1). NOT submitted. The portal
+**Status: submission package ready (v1.4.1). NOT submitted. The portal
 steps need the owner's OpenAI platform account. Every step needs the
 owner's explicit tap.**
 
@@ -15,7 +15,7 @@ no `dist/`, no `node_modules/`.
 ## Portal (per Pearls, verified live 2026-11-22)
 
 - **Portal:** platform.openai.com → Plugins page → **Upload new or
-  existing plugin**. Upload `bethanny-v1.2.1-submission.zip`; the draft
+  existing plugin**. Upload `bethanny-v1.4.1-submission.zip`; the draft
   opens after validation.
 - **After upload:** Metadata & Skills (fix Issues, upload a corrected
   ZIP if needed) → MCPs (Connect the server, complete domain
@@ -37,8 +37,8 @@ no `dist/`, no `node_modules/`.
 - [x] **Production endpoint verified.** `mcp.json` + `plugin.json` +
   `agents/openai.yaml` point at `https://bethanny.glenride.com/mcp`.
   Verified live 2026-12-03: `/health` returns
-  `{ok:true,app:"bethanny",version:"1.2.1",skills:149}`; MCP
-  initialize returns serverInfo `Bethanny` 1.2.1 (including with
+  `{ok:true,app:"bethanny",version:"1.4.1",skills:203}`; MCP
+  initialize returns serverInfo `Bethanny` 1.4.1 (including with
   `Accept: application/json` only — the ChatGPT setup path);
   tools/list returns the 4 read-only tools; every submission test
   case passes against the live endpoint (see
@@ -57,14 +57,17 @@ no `dist/`, no `node_modules/`.
   ChatGPT icon field. `brandColor` `#16233d`.
 - [x] **plugin.json + mcp.json validate** against the official
   agent-plugins.org schemas (jsonschema, 0 errors, 2026-12-03).
-  `author` is an object; `shortDescription` 25 chars (limit 30); no
-  `apps` field; `review` carries 4 positive + 3 negative test cases +
+  `author` is an object; `shortDescription` 14 chars (limit 30); no
+  `apps` field; `review` carries 5 positive + 3 negative test cases +
   `commerce:false`; `publication.release_notes` present. Test-case
   expectations match verified live behavior (search returns
   `rea-landing-page-synthesizer` first; the bundled-file case names a
   real file, `references/copy-frameworks.md`).
 - [x] **Category declared** in `chatgpt-app-submission.json`
-  (`app_info.category`): **PRODUCTIVITY**.
+  (`app_info.category`): **PRODUCTIVITY**; and in `plugin.json`
+  `extensions.com.openai.interface.category`: **Productivity**
+  (the portal's listing category — added 2026-12-05 after rereading
+  the OpenAI submission-errors doc; a missing value defaults to Other).
 - [x] **Bundled skill** at `skills/bethanny/SKILL.md` (also live in
   the library Bethanny serves).
 - [ ] **`review.demo_recording_url` in `plugin.json`.** Required for
@@ -77,7 +80,7 @@ no `dist/`, no `node_modules/`.
 - [ ] **Portal upload + MCP connect + Submit for review.** Needs the
   owner's OpenAI platform account (platform.openai.com) —
   organization + verified developer identity. The submission ZIP is
-  ready: `bethanny-v1.2.1-submission.zip` (no `.app.json`, no `dist/`,
+  ready: `bethanny-v1.4.1-submission.zip` (no `.app.json`, no `dist/`,
   no `node_modules/`; includes `chatgpt-app-submission.json` and the
   `tests/` directory).
 

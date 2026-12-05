@@ -4,7 +4,7 @@
     "category": "PRODUCTIVITY",
     "description": "Bethanny is a skills-library MCP server. She serves a directory of reusable playbooks \u2014 each a SKILL.md covering marketing, copywriting, SEO, engineering, design, and operations \u2014 to any MCP client. Users can search the library by keyword, retrieve one skill's complete instructions exactly as written, survey the whole library, and read reference files bundled with a skill. Bethanny reads the library live, so new skills are served without a restart. She is strictly read-only: she returns skills as written and never creates, edits, or deletes them.",
     "display_name": "Bethanny",
-    "subtitle": "Skills Library MCP Server"
+    "subtitle": "Skills Library"
   },
   "negative_test_cases": [
     {
@@ -48,6 +48,12 @@
       "expected_output": "Fetches the skill, then reads the referenced bundled file and returns its contents.",
       "tools_triggered": "get_skill, read_skill_file",
       "user_prompt": "Read the copy-frameworks reference bundled with the copywriting skill"
+    },
+    {
+      "description": "Keyword search for outbound email returns the cold-email playbook first.",
+      "expected_output": "Returns the cold-email skill first with its description and a matching excerpt.",
+      "tools_triggered": "search_skills",
+      "user_prompt": "Find me a skill for cold email"
     }
   ],
   "tools": {

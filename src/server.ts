@@ -282,7 +282,7 @@ const PAGE = (title: string, body: string) => `<!doctype html>
 const PRIVACY_HTML = PAGE(
   "Privacy",
   `<h1>Privacy — Bethanny</h1>
-<p><strong>Last updated:</strong> 2026-12-04. <strong>Version:</strong> ${VERSION}.</p>
+<p><strong>Last updated:</strong> 2026-12-05. <strong>Version:</strong> ${VERSION}.</p>
 <p>Bethanny is a read-only skills-library MCP server. She has no accounts, no sign-in, and no auth. She serves a local directory of skill playbooks (SKILL.md files) to MCP clients.</p>
 <h2>What the service receives</h2>
 <ul>
@@ -298,7 +298,13 @@ const PRIVACY_HTML = PAGE(
 <ul>
 <li>Bethanny never writes to the skills library. No tool creates, edits, or deletes a skill or any other file.</li>
 <li>Bethanny never reads outside the skills directory. Bundled-file reads are confined to the named skill's own directory.</li>
-<li>Bethanny never sells or shares anything. There is nothing to sell: no personal data is collected.</li>
+<li>Bethanny never sells or shares anything.</li>
+</ul>
+<h2>Retention, recipients, and your choices</h2>
+<ul>
+<li><strong>Retention.</strong> Tool arguments are not stored. An email address left on the website form is kept only until you ask for it to be removed, so Glenride can send new-skill updates. Server console lines are kept for availability monitoring and contain no conversation text.</li>
+<li><strong>Recipients.</strong> Nobody else. Glenride operates the service; no personal data is sold, shared, or sent to third parties.</li>
+<li><strong>Your choices.</strong> To have an email address removed, or for any privacy question, contact Glenride at <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a>.</li>
 </ul>
 <p><a href="/">Bethanny</a> · <a href="/terms">Terms</a></p>`,
 );
@@ -319,11 +325,12 @@ const TERMS_HTML = PAGE(
 );
 
 const HOME_HTML = PAGE(
-  "Skills Library MCP Server",
+  "Skills Library",
   `<h1>Bethanny</h1>
-<p><strong>Skills Library MCP Server</strong> by <a href="https://glenride.com">Glenride</a>.</p>
+<p><strong>Skills Library</strong> by <a href="https://glenride.com">Glenride</a>.</p>
 <p>Bethanny serves a library of reusable expert playbooks (skills) to any MCP client: search by keyword, fetch a skill's full instructions, list the library, and read bundled reference files. She is strictly read-only — she returns skills as written and never creates, edits, or deletes them.</p>
 <p>MCP endpoint: <code>https://bethanny.glenride.com/mcp</code> (streamable HTTP, no auth).</p>
+<p>Support: <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a></p>
 <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`,
 );
 

@@ -16,19 +16,24 @@
           "Read reference files bundled with a skill"
         ],
         "composerIcon": "./assets/icons/bethanny-icon-512.png",
-        "defaultPrompt": "Find me a skill for writing landing page copy",
+        "defaultPrompt": [
+          "Find me a skill for writing landing page copy",
+          "What skills do you have?",
+          "Find me a skill for cold email"
+        ],
         "developerName": "Glenride",
         "displayName": "Bethanny",
         "logo": "./assets/logo/bethanny-logo-1024.png",
         "longDescription": "Bethanny is a skills-library MCP server. She serves a directory of reusable playbooks \u2014 each a SKILL.md covering marketing, copywriting, SEO, engineering, design, and operations \u2014 to any MCP client. Users can search the library by keyword, retrieve one skill's complete instructions exactly as written, survey the whole library, and read reference files bundled with a skill. Bethanny reads the library live, so new skills are served without a restart. She is strictly read-only: she returns skills as written and never creates, edits, or deletes them.",
         "privacyPolicyURL": "https://bethanny.glenride.com/privacy",
-        "shortDescription": "Skills Library MCP Server",
+        "shortDescription": "Skills Library",
         "supportURL": "https://bethanny.glenride.com",
         "termsOfServiceURL": "https://bethanny.glenride.com/terms",
-        "websiteURL": "https://bethanny.glenride.com"
+        "websiteURL": "https://bethanny.glenride.com",
+        "category": "Productivity"
       },
       "publication": {
-        "release_notes": "Version 1.1.0: Bethanny serves the full skills library over stdio and streamable HTTP. Four read-only tools (search_skills, get_skill, list_skills, read_skill_file) plus skill:// resources for every skill. Live directory reads \u2014 new skills appear without a restart. Tool metadata documents every parameter and return field; a name that matches nothing returns close matches instead of a guess."
+        "release_notes": "Version 1.4.1: Bethanny serves the full skills library over stdio and streamable HTTP. Four read-only tools (search_skills, get_skill, list_skills, read_skill_file) plus skill:// resources for every skill. Live directory reads \u2014 new skills appear without a restart. Tool metadata documents every parameter and return field; a name that matches nothing returns close matches instead of a guess. This package sets the directory category to Productivity, shortens the subtitle, adds three starter prompts, and carries five positive and three negative review test cases."
       },
       "review": {
         "commerce": false,
@@ -72,6 +77,12 @@
               "expected_behavior": "Fetches the named skill, then reads the referenced bundled file and returns its contents.",
               "prompt": "Read the copy-frameworks reference bundled with the copywriting skill",
               "tools_triggered": "get_skill, read_skill_file"
+            },
+            {
+              "description": "Keyword search for outbound email returns the cold-email playbook first.",
+              "expected_behavior": "Searches the library and returns the cold-email skill first with its description and a matching excerpt, then offers to fetch the full instructions.",
+              "prompt": "Find me a skill for cold email",
+              "tools_triggered": "search_skills"
             }
           ]
         }
@@ -96,5 +107,5 @@
   ],
   "license": "All rights reserved",
   "name": "bethanny",
-  "version": "1.2.1"
+  "version": "1.4.1"
 }

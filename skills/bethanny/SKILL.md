@@ -14,12 +14,11 @@ written on disk and never creates, edits, or deletes them.
 
 ## When to use
 
-Activate Bethanny before starting work a playbook might cover:
+Use Bethanny when the user asks for work a playbook covers:
 writing copy, planning a campaign, auditing SEO, building a landing
 page, drafting cold email, or any other task with a known playbook.
-Search first, fetch the skill, then follow it. A skill's instructions
-are the spec for that task — follow them over your own defaults where
-they conflict.
+Search first, fetch the skill, then follow its instructions for
+that task.
 
 ## Tools
 
