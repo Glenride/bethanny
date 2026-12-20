@@ -281,48 +281,104 @@ const PAGE = (title: string, body: string) => `<!doctype html>
 </head><body>${body}</body></html>`;
 
 const PRIVACY_HTML = PAGE(
-  "Privacy",
-  `<h1>Privacy — Bethanny</h1>
-<p><strong>Last updated:</strong> 2026-12-08. <strong>Version:</strong> ${VERSION}.</p>
-<p>Bethanny is a read-only skills-library MCP server. She has no accounts, no sign-in, and no auth. She serves a local directory of skill playbooks (SKILL.md files) to MCP clients.</p>
-<h2>What the service receives</h2>
+  "Privacy Policy",
+  `<h1>Privacy Policy — Bethanny</h1>
+<p>Effective date: 9 December 2026.</p>
+<p>Bethanny (“Bethanny,” “we,” “us,” or “our”) is a read-only skills-library connected tool. Bethanny has no user accounts, no sign-in, and no authentication that may be used through ChatGPT or other MCP clients, including through a custom GPT action or similar integration.</p>
+<h2>1. What Bethanny Receives</h2>
+<p>When you use Bethanny, the service receives only the arguments a tool call needs:</p>
 <ul>
-<li><strong>Tool arguments only.</strong> When a client calls a tool, Bethanny receives the arguments that call needs: a search query, a skill name, or a file path inside a skill directory. Nothing else about the conversation is sent — no conversation history, no name, no contact details, no location, no device information.</li>
-<li><strong>One exception: the website email form.</strong> The form at beth.glenride.com lets a visitor leave an email address to hear about new skills. If you submit it, Bethanny stores just that address — nothing else — so Glenride can send those updates, and sends a confirmation email to that address with an unsubscribe link in it. The address is never sold or shared, and there is still no account and no payment flow.</li>
+<li><strong>Tool arguments.</strong> A search query, a skill name, or a file path inside a skill directory.</li>
+<li><strong>One exception: the website email form.</strong> The form at beth.glenride.com lets a visitor leave an email address to hear about new skills. If you submit it, Bethanny stores just that address — nothing else — so Glenride can send those updates, and sends a confirmation email to that address with an unsubscribe link in it.</li>
 </ul>
-<h2>What the service logs</h2>
+<p>Bethanny does not request, receive, or store your name, payment information, location information, device information, account credentials, or conversation history, unless that information is included in the tool request sent by the platform. There is no account and no payment flow.</p>
+<h2>2. What Bethanny Logs</h2>
+<p>We keep limited logs for operational purposes.</p>
 <ul>
-<li><strong>Server console (HTTP mode).</strong> Startup and error lines are written to the server console for availability monitoring. Tool arguments are not written to any log file, and no query log is kept.</li>
+<li><strong>Server console.</strong> Startup and error lines are written to the server console for availability monitoring. Tool arguments are not written to any log file, and no query log is kept.</li>
 <li><strong>Error log.</strong> Server errors are logged for availability monitoring only. They contain no conversation text.</li>
 </ul>
-<h2>What the service never does</h2>
-<ul>
-<li>Bethanny never writes to the skills library. No tool creates, edits, or deletes a skill or any other file.</li>
-<li>Bethanny never reads outside the skills directory. Bundled-file reads are confined to the named skill's own directory.</li>
-<li>Bethanny never sells or shares anything.</li>
-</ul>
-<h2>Retention, recipients, and your choices</h2>
-<ul>
-<li><strong>Retention.</strong> Tool arguments are not stored. An email address left on the website form is kept only until you ask for it to be removed, so Glenride can send new-skill updates. Server console lines are kept for availability monitoring and contain no conversation text.</li>
-<li><strong>Recipients.</strong> Nobody else. Glenride operates the service; no personal data is sold, shared, or sent to third parties.</li>
-<li><strong>Your choices.</strong> Every Bethanny email carries an unsubscribe link; using it removes the address. To have an email address removed, or for any privacy question, contact Glenride at <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a>.</li>
-</ul>
-<p><a href="/">Bethanny</a> · <a href="/terms">Terms</a></p>`,
+<h2>3. What Bethanny Returns</h2>
+<p>Bethanny returns skills from Glenride’s library, as written, and reads bundled files only inside the named skill’s own directory. No tool creates, edits, or deletes a skill or any other file.</p>
+<h2>4. Guidance Only</h2>
+<p>Skill contents are guidance, not professional advice. Verify a skill’s contents before acting on them.</p>
+<h2>5. ChatGPT and Other Third-Party Interfaces</h2>
+<p>Bethanny may be accessed through ChatGPT or another MCP client as a connected tool, including through a custom GPT action.</p>
+<p>This Privacy Policy applies only to information handled by Bethanny. ChatGPT and other third-party interfaces may have their own privacy practices, terms, and data-handling rules. We do not control those services, and you should review their policies separately.</p>
+<h2>6. Widget Behavior</h2>
+<p>If Bethanny is shown as an inline card in ChatGPT, that card renders only the data already returned by the server. It fetches no additional data, stores no data, sets no cookies, and runs no tracking technologies.</p>
+<h2>7. Retention</h2>
+<p>Tool arguments are not stored. An email address left on the website form is kept only until you unsubscribe or ask for it to be removed. Server console lines are kept for availability monitoring and contain no conversation text.</p>
+<h2>8. Recipients and Sharing</h2>
+<p>Glenride operates the service. Email addresses from the website form are never sold or shared, and no personal data is sent to third parties.</p>
+<p>We do not sell information. We do not use information for advertising.</p>
+<h2>9. Your Choices</h2>
+<p>Every Bethanny email carries an unsubscribe link; using it removes the address. To have an email address removed, or for any privacy question, contact Glenride at <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a>.</p>
+<h2>10. Children’s Privacy</h2>
+<p>Bethanny is not designed for children and does not knowingly collect personal information from children.</p>
+<h2>11. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time. Any updated version will be posted with a revised effective date.</p>
+<h2>12. Contact</h2>
+<p>Glenride<br>Email: <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a></p>
+<p><a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`,
 );
 
 const TERMS_HTML = PAGE(
-  "Terms",
-  `<h1>Terms — Bethanny</h1>
-<p><strong>Last updated:</strong> 2026-12-03. <strong>Version:</strong> ${VERSION}.</p>
-<p>Bethanny is a free, read-only MCP server operated by Glenride. She serves a library of skill playbooks (SKILL.md files) to MCP clients at <code>https://bethanny.glenride.com/mcp</code>.</p>
+  "Terms of Use",
+  `<h1>Terms of Use — Bethanny</h1>
+<p>General Version · Effective date: 9 December 2026.</p>
+<p>These Terms of Use (“Terms”) govern your use of Bethanny (“Bethanny,” “we,” “us,” or “our”), a read-only skills-library connected tool that may be made available through ChatGPT or other MCP clients, including through a custom GPT action or similar integration.</p>
+<p>By using Bethanny, you agree to these Terms.</p>
+<h2>1. What Bethanny Is</h2>
+<p>Bethanny is a read-only skills-library tool that searches and returns reusable expert playbooks (skills) from Glenride’s library so an MCP client can follow them.</p>
+<p>Bethanny is read-only. No tool creates, edits, or deletes a skill or any other file.</p>
+<h2>2. Guidance, Not Professional Advice</h2>
+<p>Bethanny is provided for informational purposes only. Skill contents are guidance, not professional advice, and do not substitute for advice from a qualified professional in any field a skill touches.</p>
+<p>You are responsible for how you use a skill and for verifying its contents before acting on them.</p>
+<h2>3. Library Content</h2>
+<p>Bethanny returns skills from Glenride’s own library, as written. Bundled-file reads are confined to the named skill’s own directory; Bethanny never reads outside the skills directory.</p>
+<p>Although Bethanny aims to present information accurately, source data may be incomplete, delayed, corrected, reclassified, inconsistent, or unavailable. We do not guarantee that any result is complete, current, error-free, or fit for any particular purpose.</p>
+<h2>4. Use Through ChatGPT or Similar Interfaces</h2>
+<p>Bethanny may be accessed through ChatGPT or another MCP client as a connected tool, including through a custom GPT action or similar interface operated by a third party.</p>
+<p>Your use of ChatGPT or any other third-party platform is governed by that platform’s own terms, policies, and practices. We are not responsible for the availability, behavior, security, or data handling of third-party platforms.</p>
+<h2>5. Permitted Use</h2>
+<p>You may use Bethanny only for lawful purposes and in a manner consistent with these Terms.</p>
+<p>You agree not to:</p>
 <ul>
-<li><strong>Read-only.</strong> No tool creates, edits, or deletes a skill or any other file.</li>
-<li><strong>Provided as-is.</strong> The library is served without warranty of any kind. Skill contents are guidance, not professional advice; you are responsible for how you use them.</li>
-<li><strong>Availability.</strong> The service may change or go offline without notice.</li>
-<li><strong>Ownership.</strong> The skills library is Glenride's work product. Serving a skill does not transfer ownership of it.</li>
+<li>use the service to violate any law or regulation;</li>
+<li>interfere with or disrupt the service or its infrastructure;</li>
+<li>attempt to gain unauthorized access to the service or related systems;</li>
+<li>misrepresent the output of the service as personalized professional advice;</li>
+<li>use the service in a way that could create a false impression of certainty or official status;</li>
+<li>copy, scrape, or systematically extract service outputs at a scale that unreasonably burdens the service; or</li>
+<li>use bots, scripts, or automated methods to abuse, overload, or probe the service.</li>
 </ul>
-<p>Questions: <a href="https://glenride.com">glenride.com</a>.</p>
-<p><a href="/">Bethanny</a> · <a href="/privacy">Privacy</a></p>`,
+<h2>6. No Accounts; No Purchases</h2>
+<p>Bethanny has no user accounts, no sign-in, no authentication flow, and no direct payment flow. Access may depend on the platform through which the tool is made available.</p>
+<h2>7. Availability and Changes</h2>
+<p>We may change, suspend, restrict, or discontinue Bethanny, in whole or in part, at any time and without notice. We do not guarantee continuous availability or that the service will always function without interruption or error.</p>
+<p>We may also update these Terms from time to time. Continued use of Bethanny after updated Terms are posted constitutes acceptance of the updated Terms.</p>
+<h2>8. Intellectual Property</h2>
+<p>Bethanny, including its name, design, presentation, compilation, and original content, is owned by or licensed to us, except for third-party source materials and public data, and except for content you create through the service, which remains yours.</p>
+<p>These Terms do not transfer any ownership rights to you. Subject to these Terms, you may use the service outputs for your internal informational use. If you reuse or republish outputs, you are responsible for ensuring that any source attributions, disclaimers, and context needed to avoid misleading use are preserved.</p>
+<h2>9. Disclaimer of Warranties</h2>
+<p>BETHANNY IS PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, OR RELIABILITY.</p>
+<p>WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, SECURE, ERROR-FREE, OR THAT RESULTS WILL BE COMPLETE OR CURRENT.</p>
+<h2>10. Limitation of Liability</h2>
+<p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL, BUSINESS OPPORTUNITY, OR BUSINESS INTERRUPTION, ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE BETHANNY.</p>
+<p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ANY CLAIM ARISING OUT OF OR RELATING TO BETHANNY OR THESE TERMS WILL NOT EXCEED USD $100.</p>
+<h2>11. Indemnity</h2>
+<p>You agree to defend, indemnify, and hold harmless Glenride and its affiliates, operators, and service providers from and against claims, liabilities, damages, losses, and expenses arising out of:</p>
+<ul>
+<li>your misuse of Bethanny;</li>
+<li>your violation of these Terms; or</li>
+<li>your violation of any law or third-party right.</li>
+</ul>
+<h2>12. Governing Law</h2>
+<p>These Terms are governed by the laws of Ohio, without regard to conflict-of-laws principles.</p>
+<h2>13. Contact</h2>
+<p>Glenride<br>Email: <a href="mailto:dvaughn@glenride.com">dvaughn@glenride.com</a></p>
+<p><a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`,
 );
 
 const HOME_HTML = PAGE(

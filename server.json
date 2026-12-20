@@ -1,22 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Bethanny serves a local skills library (one SKILL.md per skill) to any MCP client: keyword search, full-text fetch, library listing, bundled-file reads, and skill:// resources. Reads the directory live; read-only.",
+  "description": "Bethanny serves a skills library of expert playbooks to any MCP client. Read-only.",
   "name": "com.glenride/bethanny",
-  "packages": [
-    {
-      "identifier": "bethanny",
-      "registryType": "npm",
-      "runtimeHint": "node",
-      "transport": {
-        "type": "stdio"
-      },
-      "version": "1.5.0"
-    }
-  ],
   "repository": {
     "source": "github",
     "url": "https://github.com/Glenride/bethanny"
   },
   "title": "Bethanny \u2014 Skills Library MCP Server",
-  "version": "1.5.0"
+  "version": "1.5.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bethanny.glenride.com/mcp"
+    }
+  ],
+  "websiteUrl": "https://bethanny.glenride.com"
 }

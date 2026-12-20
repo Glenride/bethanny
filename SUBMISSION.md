@@ -1,8 +1,11 @@
 # Submission — Bethanny
 
-**Status: submission package ready (v1.4.1). NOT submitted. The portal
-steps need the owner's OpenAI platform account. Every step needs the
-owner's explicit tap.**
+**Status: approved by OpenAI on 2026-12-11 (owner's words). Live
+service and package are v1.5.0. Publishing from the ChatGPT plugins
+dashboard needs the owner's Google sign-in. The public MCP Registry
+listing file (server.json) now carries the live remote endpoint as
+well as the npm package, so the registry listing no longer waits on
+an npm publish.**
 
 Prepared 2026-12-03 using the same framework as Pearls
 (`pearls-plugin-glenride/SUBMISSION.md`), including its portal lessons:
@@ -15,7 +18,7 @@ no `dist/`, no `node_modules/`.
 ## Portal (per Pearls, verified live 2026-11-22)
 
 - **Portal:** platform.openai.com → Plugins page → **Upload new or
-  existing plugin**. Upload `bethanny-v1.4.1-submission.zip`; the draft
+  existing plugin**. Upload `bethanny-v1.5.0-submission.zip`; the draft
   opens after validation.
 - **After upload:** Metadata & Skills (fix Issues, upload a corrected
   ZIP if needed) → MCPs (Connect the server, complete domain
@@ -36,9 +39,12 @@ no `dist/`, no `node_modules/`.
 
 - [x] **Production endpoint verified.** `mcp.json` + `plugin.json` +
   `agents/openai.yaml` point at `https://bethanny.glenride.com/mcp`.
-  Verified live 2026-12-03: `/health` returns
-  `{ok:true,app:"bethanny",version:"1.4.1",skills:203}`; MCP
-  initialize returns serverInfo `Bethanny` 1.4.1 (including with
+  Verified live 2026-12-20: `/health` returns
+  `{ok:true,app:"bethanny",version:"1.5.0",skills:389}`; MCP
+  initialize returns serverInfo `Bethanny` 1.5.0. Tool calls that
+  day: landing-page-copy search returned rea-landing-page-synthesizer
+  first, cold-email search returned cold-email first, get_skill
+  returned the full blitz-seo text, list_skills counted 389. (including with
   `Accept: application/json` only — the ChatGPT setup path);
   tools/list returns the 4 read-only tools; every submission test
   case passes against the live endpoint (see
@@ -80,7 +86,7 @@ no `dist/`, no `node_modules/`.
 - [ ] **Portal upload + MCP connect + Submit for review.** Needs the
   owner's OpenAI platform account (platform.openai.com) —
   organization + verified developer identity. The submission ZIP is
-  ready: `bethanny-v1.4.1-submission.zip` (no `.app.json`, no `dist/`,
+  ready: `bethanny-v1.5.0-submission.zip` (no `.app.json`, no `dist/`,
   no `node_modules/`; includes `chatgpt-app-submission.json` and the
   `tests/` directory).
 
